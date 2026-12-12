@@ -1,0 +1,2447 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: Live Quotation Assistant
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/dify-gmail:0.2.7@7da40be14022d0b5cf36357ddb0074966b3ddf5c107e000b59550e84cceff862
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.9.10@4979b8843fa46c3c2143d339f5868f04d9d77166616c00dd9f811a4adfce03ab
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gmail_trigger:0.1.2@dce7cdb1c38e05dd95e743b48e6759408e8fbaac1e11ce935609b054a5115246
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1790837217578-1-1790838092291-target
+      selected: false
+      source: '1790837217578'
+      sourceHandle: '1'
+      target: '1790838092291'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: tool
+      id: 1790837217578-1-1790840923146-target
+      selected: false
+      source: '1790837217578'
+      sourceHandle: '1'
+      target: '1790840923146'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1790838092291-source-1790841301649-target
+      selected: false
+      source: '1790838092291'
+      sourceHandle: source
+      target: '1790841301649'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1790840923146-source-1790841301649-target
+      selected: false
+      source: '1790840923146'
+      sourceHandle: source
+      target: '1790841301649'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1790841301649-source-1790842649609-target
+      selected: false
+      source: '1790841301649'
+      sourceHandle: source
+      target: '1790842649609'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1790842649609-source-1790843211499-target
+      selected: false
+      source: '1790842649609'
+      sourceHandle: source
+      target: '1790843211499'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1790843211499-source-1790843709907-target
+      selected: false
+      source: '1790843211499'
+      sourceHandle: source
+      target: '1790843709907'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: if-else
+      id: 1790843709907-source-1790843980674-target
+      selected: false
+      source: '1790843709907'
+      sourceHandle: source
+      target: '1790843980674'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1790843980674-false-1790844694005-target
+      selected: false
+      source: '1790843980674'
+      sourceHandle: 'false'
+      target: '1790844694005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1790843980674-true-1790847537129-target
+      selected: false
+      source: '1790843980674'
+      sourceHandle: 'true'
+      target: '1790847537129'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1790847537129-source-1790847938245-target
+      selected: false
+      source: '1790847537129'
+      sourceHandle: source
+      target: '1790847938245'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: end
+      id: 1790837217578-1790837456347-1790848213634-target
+      selected: false
+      source: '1790837217578'
+      sourceHandle: '1790837456347'
+      target: '1790848213634'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1790837217578-2-1790848442278-target
+      selected: false
+      source: '1790837217578'
+      sourceHandle: '2'
+      target: '1790848442278'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1790848442278-source-1790848666746-target
+      selected: false
+      source: '1790848442278'
+      sourceHandle: source
+      target: '1790848666746'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1790848666746-source-1790848874664-target
+      selected: false
+      source: '1790848666746'
+      sourceHandle: source
+      target: '1790848874664'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: trigger-plugin
+        targetType: code
+      id: 1790886441501-source-1790886851550-target
+      selected: false
+      source: '1790886441501'
+      sourceHandle: source
+      target: '1790886851550'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1790886851550-source-1790886987354-target
+      selected: false
+      source: '1790886851550'
+      sourceHandle: source
+      target: '1790886987354'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1790886987354-source-1790836574406-target
+      source: '1790886987354'
+      sourceHandle: source
+      target: '1790836574406'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1790836574406-source-1790887488329-target
+      source: '1790836574406'
+      sourceHandle: source
+      target: '1790887488329'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: question-classifier
+      id: 1790887488329-false-1790837217578-target
+      source: '1790887488329'
+      sourceHandle: 'false'
+      target: '1790837217578'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1790887488329-true-1790887593670-target
+      source: '1790887488329'
+      sourceHandle: 'true'
+      target: '1790887593670'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        config: {}
+        desc: Emits newly added messages (e.g., new incoming mail) since last checkpoint.
+        event_description: Emits newly added messages (e.g., new incoming mail) since
+          last checkpoint.
+        event_label: Gmail Message Added
+        event_name: gmail_message_added
+        event_parameters: {}
+        is_team_authorization: false
+        meta:
+          version: '1.0'
+        output_schema:
+          properties:
+            history_id:
+              type: string
+            messages:
+              items:
+                properties:
+                  attachments:
+                    items:
+                      properties:
+                        attachmentId:
+                          type:
+                          - string
+                          - 'null'
+                        file_source:
+                          enum:
+                          - dify_storage
+                          - gmail
+                          type: string
+                        file_url:
+                          type:
+                          - string
+                          - 'null'
+                        filename:
+                          type: string
+                        mimeType:
+                          type: string
+                        original_url:
+                          type:
+                          - string
+                          - 'null'
+                        size:
+                          type:
+                          - integer
+                          - 'null'
+                        upload_file_id:
+                          type:
+                          - string
+                          - 'null'
+                      type: object
+                    type: array
+                  has_attachments:
+                    type: boolean
+                  headers:
+                    properties:
+                      Date:
+                        type: string
+                      From:
+                        type: string
+                      Message-Id:
+                        type: string
+                      Subject:
+                        type: string
+                      To:
+                        type: string
+                    type: object
+                  id:
+                    type: string
+                  internalDate:
+                    type: string
+                  labelIds:
+                    items:
+                      type: string
+                    type: array
+                  sizeEstimate:
+                    type: integer
+                  snippet:
+                    type: string
+                  threadId:
+                    type: string
+                type: object
+              type: array
+          type: object
+        parameters_schema: []
+        plugin_id: langgenius/gmail_trigger
+        plugin_unique_identifier: langgenius/gmail_trigger:0.1.2@dce7cdb1c38e05dd95e743b48e6759408e8fbaac1e11ce935609b054a5115246
+        provider_id: langgenius/gmail_trigger/gmail_trigger
+        provider_name: langgenius/gmail_trigger/gmail_trigger
+        provider_type: trigger
+        selected: false
+        subscription_id: ''
+        title: Gmail Message Added
+        type: trigger-plugin
+      height: 129
+      id: '1790886441501'
+      position:
+        x: -459.8376984200289
+        y: 363.61682163789186
+      positionAbsolute:
+        x: -459.8376984200289
+        y: 363.61682163789186
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import re, json, base64, html\n\nOWN = 'fakihsana8@gmail.com'\nQUOTES_TAG\
+          \ = '+quotes@'\nBODY_KEYS = {'body', 'body_text', 'plain_text', 'text_body',\
+          \ 'text_plain', 'plain'}\n\ndef find(o, keys):\n    if isinstance(o, dict):\n\
+          \        for k, v in o.items():\n            if k in keys and isinstance(v,\
+          \ str) and v.strip():\n                return v\n        for v in o.values():\n\
+          \            r = find(v, keys)\n            if r:\n                return\
+          \ r\n    elif isinstance(o, list):\n        for v in o:\n            r =\
+          \ find(v, keys)\n            if r:\n                return r\n    return\
+          \ ''\n\ndef maybe_b64(s):\n    t = s.strip()\n    if len(t) > 40 and ' '\
+          \ not in t and re.fullmatch(r'[A-Za-z0-9+/=_-]+', t):\n        try:\n  \
+          \          return base64.urlsafe_b64decode(t + '=' * (-len(t) % 4)).decode('utf-8')\n\
+          \        except Exception:\n            pass\n    return s\n\ndef main(sender:\
+          \ str, subject: str, snippet: str, is_inbox: float, details, to: str) ->\
+          \ dict:\n    d = details\n    if isinstance(d, str):\n        try:\n   \
+          \         d = json.loads(d)\n        except Exception:\n            pass\n\
+          \    body = find(d, BODY_KEYS) if not isinstance(d, str) else ''\n    body\
+          \ = maybe_b64(body) if body else (snippet or '')\n    body = html.unescape(body)\n\
+          \n    m = re.search(r'[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+', sender or '')\n\
+          \    email = m.group(0).lower() if m else ''\n\n    text = re.sub(r'<(br|/p|/div)[^>]*>',\
+          \ '\\n', body, flags=re.I)\n    text = re.sub(r'<[^>]+>', ' ', text)\n \
+          \   text = text.replace('\\r\\n', '\\n').replace('\\r', '\\n')\n    lines\
+          \ = []\n    for line in text.split('\\n'):\n        s = line.strip()\n \
+          \       if (re.match(r'^On .+wrote:$', s) or s.startswith('-----Original\
+          \ Message')\n                or s == '--' or s.startswith('Sent from my')):\n\
+          \            break\n        if s.startswith('>'):\n            continue\n\
+          \        lines.append(s)\n    clean = re.sub(r'\\n{3,}', '\\n\\n', '\\n'.join(lines)).strip()[:3000]\n\
+          \    full_text = f\"Subject: {subject}\\n\\n{clean}\"\n\n    skip = 1 if\
+          \ (email == OWN or not email or int(is_inbox or 0) == 0\n              \
+          \   or QUOTES_TAG not in (to or '').lower()) else 0\n    return {\"email\"\
+          : email, \"subject\": subject, \"clean_body\": full_text, \"is_self\": skip}"
+        code_language: python3
+        outputs:
+          clean_body:
+            children: null
+            type: string
+          email:
+            children: null
+            type: string
+          is_self:
+            children: null
+            type: number
+          subject:
+            children: null
+            type: string
+        selected: false
+        title: Clean email
+        type: code
+        variables:
+        - value_selector:
+          - '1790886851550'
+          - sender
+          value_type: string
+          variable: sender
+        - value_selector:
+          - '1790886851550'
+          - subject
+          value_type: string
+          variable: subject
+        - value_selector:
+          - '1790886851550'
+          - snippet
+          value_type: string
+          variable: snippet
+        - value_selector:
+          - '1790886851550'
+          - is_inbox
+          value_type: number
+          variable: is_inbox
+        - value_selector:
+          - '1790886987354'
+          - json
+          value_type: array[object]
+          variable: details
+        - value_selector:
+          - '1790886851550'
+          - to
+          value_type: string
+          variable: to
+      height: 52
+      id: '1790836574406'
+      position:
+        x: 473.13003489926155
+        y: 229.85627130350824
+      positionAbsolute:
+        x: 473.13003489926155
+        y: 229.85627130350824
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          label: Quote request
+          name: ' the customer asks for prices, a quotation, or wants to order products
+            with quantities'
+        - id: '2'
+          label: Other
+          name: a real message from a person that is not a quote request (question,
+            greeting, complaint, thank you)
+        - id: '1790837456347'
+          label: Spam or automatic
+          name: advertising, newsletters, out-of-office or auto-replies, delivery
+            notifications
+        instruction: 'Classify the customer email. Emails may be in English, Arabic,
+          or French, or a mix.
+
+          If the email mentions any products with quantities or asks for prices, it
+          is a Quote request.'
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        query_variable_selector:
+        - '1790836574406'
+        - clean_body
+        selected: false
+        title: Question Classifier
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 220
+      id: '1790837217578'
+      position:
+        x: 1060.533511348541
+        y: 153.38977320977025
+      positionAbsolute:
+        x: 1060.533511348541
+        y: 153.38977320977025
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: ab95c9a2-1acc-4ce9-aef4-1f7c8642e026
+          role: system
+          text: 'You extract product orders from customer emails.
+
+
+            Available products (use these exact names):
+
+            - Product A
+
+            - Product B
+
+            - Product C
+
+
+            Rules:
+
+            - Return ONLY valid JSON, no extra text, no markdown.
+
+            - Match the customer''s words to the closest product name above (e.g.
+            "prod A", "item A", "A" -> "Product A").
+
+            - If a product is not in the list, put it in "unknown_products" with the
+            customer''s wording.
+
+            - Quantities must be whole numbers. If a quantity is missing, use 0.
+
+            - Emails may be in English, Arabic, French, or a mix. Arabic numbers (٣)
+            count as numbers.
+
+
+            JSON format:
+
+            {"items": [{"product": "Product A", "quantity": 3}], "unknown_products":
+            []}
+
+
+            Examples:
+
+
+            Email: "Hi, I need 3 Product A and 5 Product B please."
+
+            Output: {"items": [{"product": "Product A", "quantity": 3}, {"product":
+            "Product B", "quantity": 5}], "unknown_products": []}
+
+
+            Email: "مرحبا، بدي ٤ prod C و 2 blue chairs"
+
+            Output: {"items": [{"product": "Product C", "quantity": 4}], "unknown_products":
+            ["blue chairs"]}
+
+
+            Email: "Can you send me a price for some Product B? Also 10 of item A."
+
+            Output: {"items": [{"product": "Product B", "quantity": 0}, {"product":
+            "Product A", "quantity": 10}], "unknown_products": []}'
+        - id: bfc3474d-4378-4d06-b566-ddfb590296c4
+          role: user
+          text: 'Email: {{#1790836574406.clean_body#}}'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 501
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              items:
+                items:
+                  properties:
+                    product:
+                      type: string
+                    quantity:
+                      type: integer
+                  required:
+                  - product
+                  - quantity
+                  type: object
+                type: array
+              unknown_products:
+                items:
+                  type: string
+                type: array
+            required:
+            - items
+            - unknown_products
+            type: object
+        structured_output_enabled: true
+        title: Extract items
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1790838092291'
+      position:
+        x: 1408.6551232861227
+        y: 67.68093726238739
+      positionAbsolute:
+        x: 1408.6551232861227
+        y: 67.68093726238739
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Google Sheet (found in the URL)
+            ja_JP: The ID of the Google Sheet (found in the URL)
+            pt_BR: O ID da planilha Google (encontrado na URL)
+            zh_Hans: Google 表格的 ID（在 URL 中）
+          input_schema: null
+          label:
+            en_US: Spreadsheet ID
+            ja_JP: Spreadsheet ID
+            pt_BR: ID da Planilha
+            zh_Hans: 表格 ID
+          llm_description: The ID of the Google Sheet, which can be found in the sheet's
+            URL
+          max: null
+          min: null
+          multiple: false
+          name: spreadsheet_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            ja_JP: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            pt_BR: Lista de intervalos para recuperar (ex. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            zh_Hans: 要检索的范围列表（例如 ["Sheet1!A1:C3", "Sheet2!B2:D4"]）
+          input_schema: null
+          label:
+            en_US: Ranges
+            ja_JP: Ranges
+            pt_BR: Intervalos
+            zh_Hans: 范围列表
+          llm_description: An array of range strings to retrieve in A1 notation or
+            R1C1 notation (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+          max: null
+          min: null
+          multiple: false
+          name: ranges
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: SERIAL_NUMBER
+          form: form
+          human_description:
+            en_US: How dates, times, and durations should be represented in the output
+            ja_JP: How dates, times, and durations should be represented in the output
+            pt_BR: Como datas, horários e durações devem ser representados na saída
+            zh_Hans: 日期、时间和持续时间在输出中的表示方式
+          input_schema: null
+          label:
+            en_US: Date Time Render Option
+            ja_JP: Date Time Render Option
+            pt_BR: Opção de Renderização de Data e Hora
+            zh_Hans: 日期时间渲染选项
+          llm_description: How dates, times, and durations should be represented in
+            the output
+          max: null
+          min: null
+          multiple: false
+          name: date_time_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: SERIAL_NUMBER
+              ja_JP: SERIAL_NUMBER
+              pt_BR: NÚMERO DE SÉRIE
+              zh_Hans: 序列号
+            value: SERIAL_NUMBER
+          - icon: ''
+            label:
+              en_US: FORMATTED_STRING
+              ja_JP: FORMATTED_STRING
+              pt_BR: STRING FORMATADA
+              zh_Hans: 格式化字符串
+            value: FORMATTED_STRING
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The major dimension that results should use
+            ja_JP: The major dimension that results should use
+            pt_BR: A dimensão principal que os resultados devem usar
+            zh_Hans: 结果应使用的主要维度
+          input_schema: null
+          label:
+            en_US: Major Dimension
+            ja_JP: Major Dimension
+            pt_BR: Dimensão Principal
+            zh_Hans: 主要维度
+          llm_description: The major dimension that results should use (ROWS or COLUMNS)
+          max: null
+          min: null
+          multiple: false
+          name: major_dimension
+          options:
+          - icon: ''
+            label:
+              en_US: ROWS
+              ja_JP: ROWS
+              pt_BR: LINHAS
+              zh_Hans: 行
+            value: ROWS
+          - icon: ''
+            label:
+              en_US: COLUMNS
+              ja_JP: COLUMNS
+              pt_BR: COLUNAS
+              zh_Hans: 列
+            value: COLUMNS
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: How values should be represented in the output
+            ja_JP: How values should be represented in the output
+            pt_BR: Como os valores devem ser representados na saída
+            zh_Hans: 值在输出中的表示方式
+          input_schema: null
+          label:
+            en_US: Value Render Option
+            ja_JP: Value Render Option
+            pt_BR: Opção de Renderização de Valor
+            zh_Hans: 值渲染选项
+          llm_description: How values should be represented in the output
+          max: null
+          min: null
+          multiple: false
+          name: value_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: FORMATTED_VALUE
+              ja_JP: FORMATTED_VALUE
+              pt_BR: VALOR FORMATADO
+              zh_Hans: 格式化值
+            value: FORMATTED_VALUE
+          - icon: ''
+            label:
+              en_US: FORMULA
+              ja_JP: FORMULA
+              pt_BR: FÓRMULA
+              zh_Hans: 公式
+            value: FORMULA
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          date_time_render_option: ''
+          major_dimension: ''
+          ranges: ''
+          spreadsheet_id: ''
+          value_render_option: ''
+        plugin_id: omluc/google_sheets
+        plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=523db442-e8ed-49ea-bd68-eec31ea7a2fd&filename=34925a568cd7d4ffd9fd783616ac381ad6abf61462e263bf46fbdf7c254ecaf1.svg
+        provider_id: omluc/google_sheets/google_sheets
+        provider_name: omluc/google_sheets/google_sheets
+        provider_show_name: Google Sheets
+        provider_type: builtin
+        selected: false
+        title: Read sheet
+        tool_configurations:
+          date_time_render_option:
+            type: constant
+            value: SERIAL_NUMBER
+          major_dimension:
+            type: constant
+            value: ROWS
+          value_render_option:
+            type: constant
+            value: FORMATTED_VALUE
+        tool_description: Retrieve data from multiple ranges in a Google Sheet
+        tool_label: Batch Get
+        tool_name: batch_get
+        tool_node_version: '2'
+        tool_parameters:
+          ranges:
+            type: mixed
+            value: '["Accounts!A:D", "Products!A:F", "Config!A:B", "Quotations!A:C"]'
+          spreadsheet_id:
+            type: mixed
+            value: 1pLaSIrlDzAVHE6qq79qzkpZgFBK1TlmO1dfWiK9sYcg
+        type: tool
+      height: 140
+      id: '1790840923146'
+      position:
+        x: 1420.5130185765217
+        y: 276.79559966703994
+      positionAbsolute:
+        x: 1420.5130185765217
+        y: 276.79559966703994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import re, json\nfrom datetime import datetime, timezone, timedelta\n\
+          \ndef num(v):\n    try:\n        return float(re.sub(r'[^\\d.]', '', str(v))\
+          \ or 0)\n    except ValueError:\n        return 0.0\n\ndef to_rows(values):\n\
+          \    if not values:\n        return []\n    h = [str(x).strip() for x in\
+          \ values[0]]\n    rows = []\n    for r in values[1:]:\n        if any(str(c).strip()\
+          \ for c in r):\n            r = list(r) + [''] * (len(h) - len(r))\n   \
+          \         rows.append(dict(zip(h, r)))\n    return rows\n\ndef main(extracted,\
+          \ sheet, email: str) -> dict:\n    # ---- 1. Read the sheet data ----\n\
+          \    if isinstance(sheet, str):\n        sheet = json.loads(sheet)\n   \
+          \ if isinstance(sheet, list):\n        sheet = sheet[0] if sheet else {}\n\
+          \    tabs = {}\n    for vr in sheet.get('valueRanges', []):\n        name\
+          \ = vr.get('range', '').split('!')[0].strip(\"'\")\n        tabs[name] =\
+          \ vr.get('values', [])\n\n    accounts = to_rows(tabs.get('Accounts'))\n\
+          \    products = to_rows(tabs.get('Products'))\n    config = {str(r.get('setting')).strip():\
+          \ r.get('value') for r in to_rows(tabs.get('Config'))}\n    quotes = tabs.get('Quotations',\
+          \ [])\n\n    # ---- 2. Read the AI result ----\n    if isinstance(extracted,\
+          \ str):\n        extracted = json.loads(extracted)\n    items = extracted.get('items',\
+          \ []) or []\n    unknown = extracted.get('unknown_products', []) or []\n\
+          \n    problems = []\n\n    # ---- 3. Find the customer ----\n    cust =\
+          \ next((a for a in accounts\n                 if str(a.get('email', '')).strip().lower()\
+          \ == email.strip().lower()), None)\n    if cust:\n        name, tier = cust.get('name',\
+          \ ''), cust.get('tier', '')\n    else:\n        problems.append('unknown\
+          \ customer')\n        name, tier = '', 'Tier 2'              # regular price,\
+          \ admin will check\n    m = re.search(r'\\d+', str(tier))\n    price_col\
+          \ = f\"price_tier{m.group(0) if m else 2}\"\n\n    # ---- 4. Price every\
+          \ item ----\n    pmap = {str(p.get('name', '')).strip().lower(): p for p\
+          \ in products}\n    lines, total = [], 0.0\n    for it in items:\n     \
+          \   pname = str(it.get('product', '')).strip()\n        qty = int(it.get('quantity')\
+          \ or 0)\n        p = pmap.get(pname.lower())\n        if not p:\n      \
+          \      problems.append(f'unknown product: {pname}')\n            continue\n\
+          \        if qty <= 0:\n            problems.append(f'missing quantity: {pname}')\n\
+          \            continue\n        unit = num(p.get(price_col))\n        if\
+          \ unit <= 0:\n            problems.append(f'no price for {pname} ({tier})')\n\
+          \            continue\n        disc = 0.0\n        om = re.search(r'(\\\
+          d+(?:\\.\\d+)?)\\s*%\\s*off\\s*if\\s*qty\\s*>=\\s*(\\d+)',\n           \
+          \            str(p.get('offer', '')), re.I)\n        if om and qty >= int(om.group(2)):\n\
+          \            disc = float(om.group(1))\n        line_total = round(unit\
+          \ * qty * (1 - disc / 100), 2)\n        total += line_total\n        lines.append((p.get('name'),\
+          \ qty, unit, disc, line_total))\n\n    for u in unknown:\n        problems.append(f'unknown\
+          \ product: {u}')\n    if not items and not unknown:\n        problems.append('no\
+          \ products found')\n\n    # ---- 5. Build the results ----\n    currency\
+          \ = str(config.get('currency') or 'USD')\n    quote_table = '\\n'.join(\n\
+          \        f\"- {n}: {q} x {u:,.2f} {currency}\"\n        + (f\" ({d:g}% off)\"\
+          \ if d else '')\n        + f\" = {lt:,.2f} {currency}\"\n        for n,\
+          \ q, u, d, lt in lines)\n    items_text = '; '.join(f\"{n} x{q}\" for n,\
+          \ q, _, _, _ in lines)\n\n    count = max(len(quotes), 1)              \
+          \ # header row counts as 1\n    now = datetime.now(timezone(timedelta(hours=3)))\n\
+          \n    return {\n        \"customer_name\": name,\n        \"tier\": str(tier),\n\
+          \        \"items_text\": items_text,\n        \"quote_table\": quote_table,\n\
+          \        \"total\": round(total, 2),\n        \"total_text\": f\"{round(total,\
+          \ 2):,.2f} {currency}\",\n        \"currency\": currency,\n        \"company_name\"\
+          : str(config.get('company_name') or ''),\n        \"auto\": int(num(config.get('AUTO'))),\n\
+          \        \"needs_review\": 1 if problems else 0,\n        \"reason\": ';\
+          \ '.join(problems),\n        \"quote_id\": 'Q-%04d' % count,\n        \"\
+          next_row\": count + 1,\n        \"date\": now.strftime('%Y-%m-%d %H:%M'),\n\
+          \    }"
+        code_language: python3
+        outputs:
+          auto:
+            children: null
+            type: number
+          company_name:
+            children: null
+            type: string
+          currency:
+            children: null
+            type: string
+          customer_name:
+            children: null
+            type: string
+          date:
+            children: null
+            type: string
+          items_text:
+            children: null
+            type: string
+          needs_review:
+            children: null
+            type: number
+          next_row:
+            children: null
+            type: number
+          quote_id:
+            children: null
+            type: string
+          quote_table:
+            children: null
+            type: string
+          reason:
+            children: null
+            type: string
+          tier:
+            children: null
+            type: string
+          total:
+            children: null
+            type: number
+          total_text:
+            children: null
+            type: string
+        selected: false
+        title: Calculate
+        type: code
+        variables:
+        - value_selector:
+          - '1790838092291'
+          - structured_output
+          value_type: object
+          variable: extracted
+        - value_selector:
+          - '1790840923146'
+          - json
+          value_type: array[object]
+          variable: sheet
+        - value_selector:
+          - '1790836574406'
+          - email
+          value_type: string
+          variable: email
+      height: 52
+      id: '1790841301649'
+      position:
+        x: 1768.04035621293
+        y: 196.59883465630264
+      positionAbsolute:
+        x: 1768.04035621293
+        y: 196.59883465630264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 5df71fe9-bbfd-4f95-a2bb-51382a0a982b
+          role: system
+          text: 'You write short, professional quotation reply emails on behalf of
+            a company.
+
+
+            Strict rules:
+
+            - Use ONLY the quotation lines and total given to you. Never change, add,
+            or recalculate any price, quantity, or total.
+
+            - Plain text only. No markdown, no asterisks, no tables.
+
+            - Greet the customer by name. If no name is given, use "Dear Customer".
+
+            - List each quotation line on its own line, then the total.
+
+            - If "Notes" are not empty, politely ask the customer to clarify those
+            points (for example a product we could not identify or a missing quantity).
+            Do not mention internal words like "review" or "unknown customer".
+
+            - Reply in the same language as the customer''s email (English, Arabic,
+            or French).
+
+            - Keep it under 150 words.
+
+            - End with: Best regards, followed by the company name on the next line.
+
+            - Write only the email body. No subject line.'
+        - id: e2f68a26-91d8-45e0-9db3-29cc5bd5178b
+          role: user
+          text: 'Customer name: {{#1790841301649.customer_name#}}
+
+            Company name: {{#1790841301649.company_name#}}
+
+            Quotation lines:
+
+            {{#1790841301649.quote_table#}}
+
+            Total: {{#1790841301649.total_text#}}
+
+            Notes: {{#1790841301649.reason#}}
+
+
+            Customer''s email:
+
+            {{#1790836574406.clean_body#}}'
+        selected: false
+        title: Write reply
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1790842649609'
+      position:
+        x: 2064.6865224238477
+        y: 248.35256128409878
+      positionAbsolute:
+        x: 2064.6865224238477
+        y: 248.35256128409878
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json, time\n\ndef main(next_row: float, quote_id: str, date:\
+          \ str, email: str,\n         items_text: str, total: float, reply: str,\
+          \ reason: str,\n         needs_review: float, auto: float, start_ts: float,\n\
+          \         message_id: str, thread_id: str) -> dict:\n\n    # Send automatically\
+          \ only if AUTO = 1 AND no problems\n    send_now = 1 if int(auto) == 1 and\
+          \ int(needs_review) == 0 else 0\n    status = 'SENT' if send_now else 'PENDING'\n\
+          \    review = 1 if send_now else 0\n\n    # Speed benchmark: time from workflow\
+          \ start until now (ms)\n    st = start_ts / 1000 if start_ts and start_ts\
+          \ > 1e11 else start_ts\n    time_ms = int((time.time() - st) * 1000) if\
+          \ st else ''\n\n    r = int(next_row)\n    row = [quote_id, date, message_id\
+          \ or '', thread_id or '', email,\n           items_text, total, reply, status,\
+          \ review, reason, time_ms]\n    data = [{\"range\": f\"Quotations!A{r}:L{r}\"\
+          , \"values\": [row]}]\n\n    return {\n        \"data\": json.dumps(data,\
+          \ ensure_ascii=False),\n        \"send_now\": send_now,\n        \"status\"\
+          : status,\n    }"
+        code_language: python3
+        outputs:
+          data:
+            children: null
+            type: string
+          send_now:
+            children: null
+            type: number
+          status:
+            children: null
+            type: string
+        selected: false
+        title: Prepare row
+        type: code
+        variables:
+        - value_selector:
+          - '1790841301649'
+          - next_row
+          value_type: number
+          variable: next_row
+        - value_selector:
+          - '1790841301649'
+          - quote_id
+          value_type: string
+          variable: quote_id
+        - value_selector:
+          - '1790841301649'
+          - date
+          value_type: string
+          variable: date
+        - value_selector:
+          - '1790836574406'
+          - email
+          value_type: string
+          variable: email
+        - value_selector:
+          - '1790841301649'
+          - items_text
+          value_type: string
+          variable: items_text
+        - value_selector:
+          - '1790841301649'
+          - total
+          value_type: number
+          variable: total
+        - value_selector:
+          - '1790842649609'
+          - text
+          value_type: string
+          variable: reply
+        - value_selector:
+          - '1790841301649'
+          - reason
+          value_type: string
+          variable: reason
+        - value_selector:
+          - '1790841301649'
+          - needs_review
+          value_type: number
+          variable: needs_review
+        - value_selector:
+          - '1790841301649'
+          - auto
+          value_type: number
+          variable: auto
+        - value_selector:
+          - sys
+          - timestamp
+          value_type: number
+          variable: start_ts
+        - value_selector:
+          - '1790886851550'
+          - message_id
+          value_type: string
+          variable: message_id
+        - value_selector:
+          - '1790886851550'
+          - thread_id
+          value_type: string
+          variable: thread_id
+      height: 52
+      id: '1790843211499'
+      position:
+        x: 2354.1942435826554
+        y: 181.1480089619783
+      positionAbsolute:
+        x: 2354.1942435826554
+        y: 181.1480089619783
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Google Sheet (found in the URL)
+            ja_JP: The ID of the Google Sheet (found in the URL)
+            pt_BR: O ID da planilha Google (encontrado na URL)
+            zh_Hans: Google 表格的 ID（在 URL 中）
+          input_schema: null
+          label:
+            en_US: Spreadsheet ID
+            ja_JP: Spreadsheet ID
+            pt_BR: ID da Planilha
+            zh_Hans: 表格 ID
+          llm_description: The ID of the Google Sheet, which can be found in the sheet's
+            URL
+          max: null
+          min: null
+          multiple: false
+          name: spreadsheet_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON array of objects, each with 'range' (A1 notation like 'Sheet1!A1:B5')
+              and 'values' (2D array of cell values). Example - [{"range":"Sheet1!A1:B2",
+              "values":[["Name","Age"],["John",30]]}]
+            ja_JP: JSON array of objects, each with 'range' (A1 notation like 'Sheet1!A1:B5')
+              and 'values' (2D array of cell values). Example - [{"range":"Sheet1!A1:B2",
+              "values":[["Name","Age"],["John",30]]}]
+            pt_BR: Array JSON de objetos, cada um com 'range' (notação A1 como 'Sheet1!A1:B5')
+              e 'values' (array 2D de valores de célula). Exemplo - [{"range":"Sheet1!A1:B2",
+              "values":[["Nome","Idade"],["João",30]]}]
+            zh_Hans: JSON 对象数组，每个对象包含 'range'（A1 表示法，如 'Sheet1!A1:B5'）和 'values'（单元格值的二维数组）。例如
+              - [{"range":"Sheet1!A1:B2", "values":[["姓名","年龄"],["约翰",30]]}]
+          input_schema: null
+          label:
+            en_US: Data
+            ja_JP: Data
+            pt_BR: Dados
+            zh_Hans: 数据
+          llm_description: An array of objects to update in Google Sheets. Each object
+            must contain - 1) 'range' - A string in A1 notation specifying the cells
+            (e.g., 'A1:B5', 'Sheet1!A1:B5', or 'MyNamedRange'), and 2) 'values' -
+            A 2D array representing row/column values to insert. Example - [{"range":"Sheet1!A1:B2",
+            "values":[["Header1","Header2"],["Value1","Value2"]]}]. The dimensions
+            of 'values' must match the range, and you can update multiple non-contiguous
+            ranges in a single request.
+          max: null
+          min: null
+          multiple: false
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: USER_ENTERED
+          form: form
+          human_description:
+            en_US: How the input data should be interpreted
+            ja_JP: How the input data should be interpreted
+            pt_BR: Como os dados de entrada devem ser interpretados
+            zh_Hans: 如何解释输入数据
+          input_schema: null
+          label:
+            en_US: Value Input Option
+            ja_JP: Value Input Option
+            pt_BR: Opção de Entrada de Valor
+            zh_Hans: 值输入选项
+          llm_description: How the input data should be interpreted
+          max: null
+          min: null
+          multiple: false
+          name: value_input_option
+          options:
+          - icon: ''
+            label:
+              en_US: USER_ENTERED
+              ja_JP: USER_ENTERED
+              pt_BR: ENTRADA DO USUÁRIO
+              zh_Hans: 用户输入
+            value: USER_ENTERED
+          - icon: ''
+            label:
+              en_US: RAW
+              ja_JP: RAW
+              pt_BR: BRUTO
+              zh_Hans: 原始
+            value: RAW
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: false
+          form: form
+          human_description:
+            en_US: Whether to include the values in the response
+            ja_JP: Whether to include the values in the response
+            pt_BR: Se deve incluir os valores na resposta
+            zh_Hans: 是否在响应中包含值
+          input_schema: null
+          label:
+            en_US: Include Values in Response
+            ja_JP: Include Values in Response
+            pt_BR: Incluir Valores na Resposta
+            zh_Hans: 在响应中包含值
+          llm_description: Whether to include the values in the response
+          max: null
+          min: null
+          multiple: false
+          name: include_values_in_response
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: How the values in the response should be rendered
+            ja_JP: How the values in the response should be rendered
+            pt_BR: Como os valores na resposta devem ser renderizados
+            zh_Hans: 响应中的值应如何渲染
+          input_schema: null
+          label:
+            en_US: Response Value Render Option
+            ja_JP: Response Value Render Option
+            pt_BR: Opção de Renderização de Valor da Resposta
+            zh_Hans: 响应值渲染选项
+          llm_description: How the values in the response should be rendered
+          max: null
+          min: null
+          multiple: false
+          name: response_value_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: FORMATTED_VALUE
+              ja_JP: FORMATTED_VALUE
+              pt_BR: VALOR FORMATADO
+              zh_Hans: 格式化值
+            value: FORMATTED_VALUE
+          - icon: ''
+            label:
+              en_US: FORMULA
+              ja_JP: FORMULA
+              pt_BR: FÓRMULA
+              zh_Hans: 公式
+            value: FORMULA
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: How dates, times, and durations in the response should be rendered
+            ja_JP: How dates, times, and durations in the response should be rendered
+            pt_BR: Como datas, horários e durações na resposta devem ser renderizados
+            zh_Hans: 响应中的日期、时间和持续时间应如何渲染
+          input_schema: null
+          label:
+            en_US: Response Date Time Render Option
+            ja_JP: Response Date Time Render Option
+            pt_BR: Opção de Renderização de Data e Hora da Resposta
+            zh_Hans: 响应日期时间渲染选项
+          llm_description: How dates, times, and durations in the response should
+            be rendered
+          max: null
+          min: null
+          multiple: false
+          name: response_date_time_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: SERIAL_NUMBER
+              ja_JP: SERIAL_NUMBER
+              pt_BR: NÚMERO DE SÉRIE
+              zh_Hans: 序列号
+            value: SERIAL_NUMBER
+          - icon: ''
+            label:
+              en_US: FORMATTED_STRING
+              ja_JP: FORMATTED_STRING
+              pt_BR: STRING FORMATADA
+              zh_Hans: 格式化字符串
+            value: FORMATTED_STRING
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          data: ''
+          include_values_in_response: ''
+          response_date_time_render_option: ''
+          response_value_render_option: ''
+          spreadsheet_id: ''
+          value_input_option: ''
+        plugin_id: omluc/google_sheets
+        plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=523db442-e8ed-49ea-bd68-eec31ea7a2fd&filename=34925a568cd7d4ffd9fd783616ac381ad6abf61462e263bf46fbdf7c254ecaf1.svg
+        provider_id: omluc/google_sheets/google_sheets
+        provider_name: omluc/google_sheets/google_sheets
+        provider_show_name: Google Sheets
+        provider_type: builtin
+        selected: false
+        title: Save quote
+        tool_configurations:
+          include_values_in_response:
+            type: constant
+            value: false
+          response_date_time_render_option:
+            type: constant
+            value: null
+          response_value_render_option:
+            type: constant
+            value: null
+          value_input_option:
+            type: constant
+            value: USER_ENTERED
+        tool_description: Update data in multiple ranges in a Google Sheet
+        tool_label: Batch Update
+        tool_name: batch_update
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#1790843211499.data#}}'
+          spreadsheet_id:
+            type: mixed
+            value: 1pLaSIrlDzAVHE6qq79qzkpZgFBK1TlmO1dfWiK9sYcg
+        type: tool
+      height: 166
+      id: '1790843709907'
+      position:
+        x: 2662.5194185451037
+        y: 109.98906752876042
+      positionAbsolute:
+        x: 2662.5194185451037
+        y: 109.98906752876042
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: 904ded4c-9492-4de3-bafa-5fd7a3d08dd2
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1790843211499'
+            - send_now
+          logical_operator: and
+        selected: false
+        title: Send now?
+        type: if-else
+      height: 124
+      id: '1790843980674'
+      position:
+        x: 2966.1007122857154
+        y: 196.59883465630264
+      positionAbsolute:
+        x: 2966.1007122857154
+        y: 196.59883465630264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1790843211499'
+          - status
+          value_type: string
+          variable: pending_status
+        - value_selector:
+          - '1790841301649'
+          - quote_id
+          value_type: string
+          variable: pending_quote_id
+        selected: false
+        title: Waiting for admin
+        type: end
+      height: 114
+      id: '1790844694005'
+      position:
+        x: 3263.605230944539
+        y: 335.1663528310143
+      positionAbsolute:
+        x: 3263.605230944539
+        y: 335.1663528310143
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Email addresses of the primary recipients (comma-separated for
+              multiple recipients)
+            ja_JP: 主要な受信者のメールアドレス（複数の受信者はカンマで区切る）
+            pt_BR: Endereços de email dos destinatários principais (separados por
+              vírgula para múltiplos destinatários)
+            zh_Hans: 主要收件人的电子邮件地址（多个收件人用逗号分隔）
+          input_schema: null
+          label:
+            en_US: To (Recipients)
+            ja_JP: 宛先（受信者）
+            pt_BR: Para (Destinatários)
+            zh_Hans: 收件人
+          llm_description: Email addresses of the primary recipients. Multiple recipients
+            can be separated by commas.
+          max: null
+          min: null
+          multiple: false
+          name: to
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Subject line of the email
+            ja_JP: メールの件名
+            pt_BR: Linha de assunto do email
+            zh_Hans: 电子邮件的主题行
+          input_schema: null
+          label:
+            en_US: Subject
+            ja_JP: 件名
+            pt_BR: Assunto
+            zh_Hans: 主题
+          llm_description: Subject line of the email message
+          max: null
+          min: null
+          multiple: false
+          name: subject
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Content of the email message (supports plain text)
+            ja_JP: メールメッセージの内容（プレーンテキストをサポート）
+            pt_BR: Conteúdo da mensagem de email (suporta texto simples)
+            zh_Hans: 电子邮件的内容（支持纯文本）
+          input_schema: null
+          label:
+            en_US: Email Body
+            ja_JP: メール本文
+            pt_BR: Corpo do Email
+            zh_Hans: 邮件正文
+          llm_description: Content of the email message. Currently supports plain
+            text format.
+          max: null
+          min: null
+          multiple: false
+          name: body
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Email addresses to carbon copy (comma-separated for multiple recipients)
+            ja_JP: カーボンコピーするメールアドレス（複数の受信者はカンマで区切る）
+            pt_BR: Endereços de email para cópia (separados por vírgula para múltiplos
+              destinatários)
+            zh_Hans: 要抄送的电子邮件地址（多个收件人用逗号分隔）
+          input_schema: null
+          label:
+            en_US: CC (Carbon Copy)
+            ja_JP: CC（カーボンコピー）
+            pt_BR: CC (Cópia)
+            zh_Hans: 抄送
+          llm_description: Email addresses to carbon copy. Multiple recipients can
+            be separated by commas. Leave empty if not needed.
+          max: null
+          min: null
+          multiple: false
+          name: cc
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Email addresses to blind carbon copy (comma-separated for multiple
+              recipients)
+            ja_JP: ブラインドカーボンコピーするメールアドレス（複数の受信者はカンマで区切る）
+            pt_BR: Endereços de email para cópia oculta (separados por vírgula para
+              múltiplos destinatários)
+            zh_Hans: 要密送的电子邮件地址（多个收件人用逗号分隔）
+          input_schema: null
+          label:
+            en_US: BCC (Blind Carbon Copy)
+            ja_JP: BCC（ブラインドカーボンコピー）
+            pt_BR: BCC (Cópia Oculta)
+            zh_Hans: 密送
+          llm_description: Email addresses to blind carbon copy. Multiple recipients
+            can be separated by commas. Leave empty if not needed.
+          max: null
+          min: null
+          multiple: false
+          name: bcc
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Email address for replies (if different from sender)
+            ja_JP: 返信用のメールアドレス（送信者と異なる場合）
+            pt_BR: Endereço de email para respostas (se diferente do remetente)
+            zh_Hans: 回复的电子邮件地址（如果与发件人不同）
+          input_schema: null
+          label:
+            en_US: Reply-To
+            ja_JP: 返信先
+            pt_BR: Responder Para
+            zh_Hans: 回复地址
+          llm_description: Email address for replies. If not specified, replies will
+            go to the sender's email address.
+          max: null
+          min: null
+          multiple: false
+          name: reply_to
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          bcc: ''
+          body: ''
+          cc: ''
+          reply_to: ''
+          subject: ''
+          to: ''
+        plugin_id: langgenius/dify-gmail
+        plugin_unique_identifier: langgenius/dify-gmail:0.2.7@7da40be14022d0b5cf36357ddb0074966b3ddf5c107e000b59550e84cceff862
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=523db442-e8ed-49ea-bd68-eec31ea7a2fd&filename=9133896b6575dc64123424cded6716c6b2e7bb2156b054d2393dfe6bb314758e.svg
+        provider_id: langgenius/dify-gmail/dify-gmail
+        provider_name: langgenius/dify-gmail/dify-gmail
+        provider_show_name: Gmail
+        provider_type: builtin
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: Send email
+        tool_configurations: {}
+        tool_description: Send an email message via Gmail with recipients, subject,
+          and body content
+        tool_label: Send Gmail Message
+        tool_name: send_message
+        tool_node_version: '2'
+        tool_parameters:
+          bcc:
+            type: mixed
+            value: ''
+          body:
+            type: mixed
+            value: '{{#1790842649609.text#}}'
+          cc:
+            type: mixed
+            value: ''
+          reply_to:
+            type: mixed
+            value: ''
+          subject:
+            type: mixed
+            value: 'Re: {{#1790836574406.subject#}}'
+          to:
+            type: mixed
+            value: '{{#1790836574406.email#}}'
+        type: tool
+      height: 82
+      id: '1790847537129'
+      position:
+        x: 3263.605230944539
+        y: 144.13705864435047
+      positionAbsolute:
+        x: 3263.605230944539
+        y: 144.13705864435047
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1790843211499'
+          - status
+          value_type: string
+          variable: sent_status
+        - value_selector:
+          - '1790841301649'
+          - quote_id
+          value_type: string
+          variable: sent_quote_id
+        selected: false
+        title: Sent
+        type: end
+      height: 114
+      id: '1790847938245'
+      position:
+        x: 3560.537695977898
+        y: 58.06729720012598
+      positionAbsolute:
+        x: 3560.537695977898
+        y: 58.06729720012598
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1790837217578'
+          - class_name
+          value_type: string
+          variable: ignored_type
+        selected: false
+        title: Ignored
+        type: end
+      height: 88
+      id: '1790848213634'
+      position:
+        x: 1414.04035621293
+        y: 717.2408544371567
+      positionAbsolute:
+        x: 1414.04035621293
+        y: 717.2408544371567
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: e66fd479-46af-4254-9851-3000336ae8e6
+          role: system
+          text: 'You reply to customer emails that are NOT quotation requests, on
+            behalf of a sales team.
+
+
+            Rules:
+
+            - Be short, warm, and professional (under 80 words).
+
+            - Briefly acknowledge their message.
+
+            - Explain that this address handles quotation requests, and invite them
+            to send the products and quantities they need to receive a quote.
+
+            - Reply in the same language as the customer''s email (English, Arabic,
+            or French).
+
+            - Plain text only, no markdown.
+
+            - End with: Best regards, followed by "Sales Team" on the next line.
+
+            - Write only the email body, no subject.'
+        - id: 45a79593-e396-4477-a827-cfc33b278b5b
+          role: user
+          text: '{{#1790836574406.clean_body#}}'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: Polite reply
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1790848442278'
+      position:
+        x: 1414.04035621293
+        y: 492.8117605312051
+      positionAbsolute:
+        x: 1414.04035621293
+        y: 492.8117605312051
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Email addresses of the primary recipients (comma-separated for
+              multiple recipients)
+            ja_JP: 主要な受信者のメールアドレス（複数の受信者はカンマで区切る）
+            pt_BR: Endereços de email dos destinatários principais (separados por
+              vírgula para múltiplos destinatários)
+            zh_Hans: 主要收件人的电子邮件地址（多个收件人用逗号分隔）
+          input_schema: null
+          label:
+            en_US: To (Recipients)
+            ja_JP: 宛先（受信者）
+            pt_BR: Para (Destinatários)
+            zh_Hans: 收件人
+          llm_description: Email addresses of the primary recipients. Multiple recipients
+            can be separated by commas.
+          max: null
+          min: null
+          multiple: false
+          name: to
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Subject line of the email
+            ja_JP: メールの件名
+            pt_BR: Linha de assunto do email
+            zh_Hans: 电子邮件的主题行
+          input_schema: null
+          label:
+            en_US: Subject
+            ja_JP: 件名
+            pt_BR: Assunto
+            zh_Hans: 主题
+          llm_description: Subject line of the email message
+          max: null
+          min: null
+          multiple: false
+          name: subject
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Content of the email message (supports plain text)
+            ja_JP: メールメッセージの内容（プレーンテキストをサポート）
+            pt_BR: Conteúdo da mensagem de email (suporta texto simples)
+            zh_Hans: 电子邮件的内容（支持纯文本）
+          input_schema: null
+          label:
+            en_US: Email Body
+            ja_JP: メール本文
+            pt_BR: Corpo do Email
+            zh_Hans: 邮件正文
+          llm_description: Content of the email message. Currently supports plain
+            text format.
+          max: null
+          min: null
+          multiple: false
+          name: body
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Email addresses to carbon copy (comma-separated for multiple recipients)
+            ja_JP: カーボンコピーするメールアドレス（複数の受信者はカンマで区切る）
+            pt_BR: Endereços de email para cópia (separados por vírgula para múltiplos
+              destinatários)
+            zh_Hans: 要抄送的电子邮件地址（多个收件人用逗号分隔）
+          input_schema: null
+          label:
+            en_US: CC (Carbon Copy)
+            ja_JP: CC（カーボンコピー）
+            pt_BR: CC (Cópia)
+            zh_Hans: 抄送
+          llm_description: Email addresses to carbon copy. Multiple recipients can
+            be separated by commas. Leave empty if not needed.
+          max: null
+          min: null
+          multiple: false
+          name: cc
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Email addresses to blind carbon copy (comma-separated for multiple
+              recipients)
+            ja_JP: ブラインドカーボンコピーするメールアドレス（複数の受信者はカンマで区切る）
+            pt_BR: Endereços de email para cópia oculta (separados por vírgula para
+              múltiplos destinatários)
+            zh_Hans: 要密送的电子邮件地址（多个收件人用逗号分隔）
+          input_schema: null
+          label:
+            en_US: BCC (Blind Carbon Copy)
+            ja_JP: BCC（ブラインドカーボンコピー）
+            pt_BR: BCC (Cópia Oculta)
+            zh_Hans: 密送
+          llm_description: Email addresses to blind carbon copy. Multiple recipients
+            can be separated by commas. Leave empty if not needed.
+          max: null
+          min: null
+          multiple: false
+          name: bcc
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Email address for replies (if different from sender)
+            ja_JP: 返信用のメールアドレス（送信者と異なる場合）
+            pt_BR: Endereço de email para respostas (se diferente do remetente)
+            zh_Hans: 回复的电子邮件地址（如果与发件人不同）
+          input_schema: null
+          label:
+            en_US: Reply-To
+            ja_JP: 返信先
+            pt_BR: Responder Para
+            zh_Hans: 回复地址
+          llm_description: Email address for replies. If not specified, replies will
+            go to the sender's email address.
+          max: null
+          min: null
+          multiple: false
+          name: reply_to
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          bcc: ''
+          body: ''
+          cc: ''
+          reply_to: ''
+          subject: ''
+          to: ''
+        plugin_id: langgenius/dify-gmail
+        plugin_unique_identifier: langgenius/dify-gmail:0.2.7@7da40be14022d0b5cf36357ddb0074966b3ddf5c107e000b59550e84cceff862
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=523db442-e8ed-49ea-bd68-eec31ea7a2fd&filename=9133896b6575dc64123424cded6716c6b2e7bb2156b054d2393dfe6bb314758e.svg
+        provider_id: langgenius/dify-gmail/dify-gmail
+        provider_name: langgenius/dify-gmail/dify-gmail
+        provider_show_name: Gmail
+        provider_type: builtin
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: Send polite
+        tool_configurations: {}
+        tool_description: Send an email message via Gmail with recipients, subject,
+          and body content
+        tool_label: Send Gmail Message
+        tool_name: send_message
+        tool_node_version: '2'
+        tool_parameters:
+          bcc:
+            type: mixed
+            value: ''
+          body:
+            type: mixed
+            value: '{{#1790848442278.text#}}'
+          cc:
+            type: mixed
+            value: ''
+          reply_to:
+            type: mixed
+            value: ''
+          subject:
+            type: mixed
+            value: 'Re: {{#1790836574406.subject#}}'
+          to:
+            type: mixed
+            value: '{{#1790836574406.email#}}'
+        type: tool
+      height: 82
+      id: '1790848666746'
+      position:
+        x: 1717.6863327403105
+        y: 571.8433317855017
+      positionAbsolute:
+        x: 1717.6863327403105
+        y: 571.8433317855017
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1790837217578'
+          - class_name
+          value_type: string
+          variable: replied_type
+        selected: false
+        title: Replied
+        type: end
+      height: 88
+      id: '1790848874664'
+      position:
+        x: 2064.6865224238477
+        y: 640.3715041459894
+      positionAbsolute:
+        x: 2064.6865224238477
+        y: 640.3715041459894
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(messages: list) -> dict:\n    m = messages[0] if messages\
+          \ else {}\n    if not isinstance(m, dict):\n        m = {}\n    h = m.get('headers')\
+          \ or {}\n    if not isinstance(h, dict):\n        h = {}\n    labels = m.get('labelIds')\
+          \ or []\n    return {\n        \"message_id\": str(m.get('id') or ''),\n\
+          \        \"thread_id\": str(m.get('threadId') or m.get('thread_id') or ''),\n\
+          \        \"sender\": str(h.get('From') or h.get('from') or ''),\n      \
+          \  \"to\": str(h.get('To') or h.get('to') or ''),\n        \"subject\":\
+          \ str(h.get('Subject') or h.get('subject') or ''),\n        \"snippet\"\
+          : str(m.get('snippet') or ''),\n        \"is_inbox\": 1 if 'INBOX' in labels\
+          \ and 'SENT' not in labels else 0,\n        \"count\": len(messages or []),\n\
+          \    }"
+        code_language: python3
+        outputs:
+          count:
+            children: null
+            type: number
+          is_inbox:
+            children: null
+            type: number
+          message_id:
+            children: null
+            type: string
+          sender:
+            children: null
+            type: string
+          snippet:
+            children: null
+            type: string
+          subject:
+            children: null
+            type: string
+          thread_id:
+            children: null
+            type: string
+          to:
+            children: null
+            type: string
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 501
+        selected: false
+        title: Pick message
+        type: code
+        variables:
+        - value_selector:
+          - '1790886441501'
+          - messages
+          value_type: array[object]
+          variable: messages
+      height: 82
+      id: '1790886851550'
+      position:
+        x: -154.2070298314361
+        y: 276.79559966703994
+      positionAbsolute:
+        x: -154.2070298314361
+        y: 276.79559966703994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The unique identifier of the Gmail message to retrieve
+            ja_JP: 取得するGmailメッセージの一意の識別子
+            pt_BR: Identificador único da mensagem do Gmail a ser recuperada
+            zh_Hans: 要检索的Gmail邮件的唯一标识符
+          input_schema: null
+          label:
+            en_US: Message ID
+            ja_JP: メッセージID
+            pt_BR: ID da Mensagem
+            zh_Hans: 邮件ID
+          llm_description: The unique message ID of the Gmail message to retrieve.
+            This ID can be obtained from the list_messages tool or other Gmail operations.
+          max: null
+          min: null
+          multiple: false
+          name: message_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: true
+          form: llm
+          human_description:
+            en_US: Whether to include the full email body content in the results
+            ja_JP: 結果にメール本文の完全な内容を含めるかどうか
+            pt_BR: Se deve incluir o conteúdo completo do corpo do email nos resultados
+            zh_Hans: 是否在结果中包含完整的邮件正文内容
+          input_schema: null
+          label:
+            en_US: Include Email Body
+            ja_JP: メール本文を含める
+            pt_BR: Incluir Corpo do Email
+            zh_Hans: 包含邮件正文
+          llm_description: Set to true to include full email body content, false to
+            include only headers and metadata
+          max: null
+          min: null
+          multiple: false
+          name: include_body
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: false
+          form: llm
+          human_description:
+            en_US: Whether to include detailed information about attachments (names,
+              sizes, types)
+            ja_JP: 添付ファイルに関する詳細情報（名前、サイズ、タイプ）を含めるかどうか
+            pt_BR: Se deve incluir informações detalhadas sobre anexos (nomes, tamanhos,
+              tipos)
+            zh_Hans: 是否包含关于附件的详细信息（名称、大小、类型）
+          input_schema: null
+          label:
+            en_US: Include Attachment Details
+            ja_JP: 添付ファイルの詳細を含める
+            pt_BR: Incluir Detalhes dos Anexos
+            zh_Hans: 包含附件详情
+          llm_description: Set to true to include detailed attachment information,
+            false to include only basic attachment metadata
+          max: null
+          min: null
+          multiple: false
+          name: include_attachments
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          include_attachments: ''
+          include_body: ''
+          message_id: ''
+        plugin_id: langgenius/dify-gmail
+        plugin_unique_identifier: langgenius/dify-gmail:0.2.7@7da40be14022d0b5cf36357ddb0074966b3ddf5c107e000b59550e84cceff862
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=523db442-e8ed-49ea-bd68-eec31ea7a2fd&filename=9133896b6575dc64123424cded6716c6b2e7bb2156b054d2393dfe6bb314758e.svg
+        provider_id: langgenius/dify-gmail/dify-gmail
+        provider_name: langgenius/dify-gmail/dify-gmail
+        provider_show_name: Gmail
+        provider_type: builtin
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: Get Gmail Message Details
+        tool_configurations: {}
+        tool_description: Get detailed information about a specific Gmail message
+          including headers, body, and attachments
+        tool_label: Get Gmail Message Details
+        tool_name: get_message
+        tool_node_version: '2'
+        tool_parameters:
+          include_attachments:
+            type: constant
+            value: false
+          include_body:
+            type: constant
+            value: true
+          message_id:
+            type: mixed
+            value: '{{#1790886851550.message_id#}}'
+        type: tool
+      height: 82
+      id: '1790886987354'
+      position:
+        x: 160.77869607509342
+        y: 323.1663528310143
+      positionAbsolute:
+        x: 160.77869607509342
+        y: 323.1663528310143
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: b36dc821-397e-46d5-a178-d5a452fd9d7a
+            value: '1'
+            varType: number
+            variable_selector:
+            - '1790836574406'
+            - is_self
+          logical_operator: and
+        selected: false
+        title: IF/ELSE 2
+        type: if-else
+      height: 124
+      id: '1790887488329'
+      position:
+        x: 773.2223496515516
+        y: 53.10228040503671
+      positionAbsolute:
+        x: 773.2223496515516
+        y: 53.10228040503671
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1790836574406'
+          - subject
+          value_type: string
+          variable: subject
+        selected: false
+        title: Skipped
+        type: end
+      height: 88
+      id: '1790887593670'
+      position:
+        x: 1122.087577212597
+        y: -48.29217442066996
+      positionAbsolute:
+        x: 1122.087577212597
+        y: -48.29217442066996
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -58.807809972320285
+      y: 181.90726542603318
+      zoom: 0.4216599891928844
+  rag_pipeline_variables: []
